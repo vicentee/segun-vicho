@@ -1,5 +1,5 @@
 <title>Según Vicho</title>
-<meta name="description" content="Reporte de surf para Matanzas, Puertecillo y Topocalma: mediana de 15 fuentes, actualizado dos veces al día.">
+<meta name="description" content="Reporte de surf para Matanzas, Puertecillo y Topocalma: mediana de 15 fuentes, actualizado cada 6 horas.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -228,6 +228,32 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--grid);paddin
 .chat-f input:focus{outline:2px solid var(--blue);outline-offset:1px}
 .chat-f input{flex:1;min-width:0;border:1px solid var(--grid);background:var(--panel);color:var(--ink);border-radius:999px;padding:10px 14px;font:16px var(--f-body)}
 .chat-f button{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 16px;font:600 14px var(--f-body);cursor:pointer}
+/* ——— ¿cómo estuvo?: registro de sesiones para calibrar el puntaje ——— */
+.fb{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:14px 0}
+.fb[hidden]{display:none}
+.fb b{font-family:var(--f-head);font-size:17px;font-weight:600}
+.fb p{margin:2px 0 0;font-size:13px;color:var(--muted);max-width:44ch}
+.fb-b{flex:none;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px var(--f-body);cursor:pointer}
+.fb-b:hover{background:var(--panel)} .fb-b:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fb-f{flex:1;overflow-y:auto;padding:14px 16px 18px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.fb-f fieldset{border:0;margin:0;padding:0;min-width:0}
+.fb-f legend{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px;padding:0}
+.fb-f legend small{text-transform:none;letter-spacing:0;font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{border:1px solid var(--grid);border-radius:999px;padding:6px 12px;font:500 14px var(--f-body)}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.fb-f select,.fb-f textarea{border:1px solid var(--grid);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 10px;font:16px var(--f-body)}
+.fb-f textarea{width:100%;resize:vertical}
+.fb-p{margin:-6px 0 0;font-size:13px;color:var(--muted)} .fb-p b{color:var(--ink)}
+.fb-a{display:flex;gap:8px;flex-wrap:wrap}
+.fb-a button{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:10px 16px;font:600 14px var(--f-body);cursor:pointer}
+.fb-a button.sec{background:var(--panel);color:var(--ink)}
+.fb-m{margin:0;font-size:13.5px} .fb-m:empty{display:none} .fb-m.err{color:var(--maral)}
+.fb-m a,.fb-n a{color:var(--blue)}
+.fb-n{margin:0;font-size:12px;color:var(--muted)} .fb-n:empty{display:none}
 </style>
 <div class="wrap">
   <header><h1 class="logo"><svg viewBox="0 0 140 56" width="140" height="56" role="img" aria-label="Según Vicho"><defs><linearGradient id="lgf" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="lmf" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="56"><rect width="140" height="56" fill="url(#lgf)"/></mask></defs><path d="M14.00 42.00 L16.10 38.85 L20.30 36.75 L23.45 37.27 L25.55 33.60 L30.80 31.50 L32.90 28.35 L39.20 27.30 L42.35 24.15 L48.65 23.10 L53.90 21.00 L60.20 21.52 L64.40 19.95 L69.65 21.00 L72.80 23.10 L74.90 25.20 L75.95 31.50 L78.05 35.70 L80.15 34.65 L81.20 29.40 L82.25 23.62 L83.83 18.38 L85.92 14.70 L89.08 12.81 L92.23 13.44 L94.33 16.27 L95.90 21.00 L98.00 27.30 L100.10 33.60 L103.25 38.85 L107.45 42.00 Z" fill="var(--ink)" stroke="var(--ink)" stroke-width=".8" stroke-linejoin="round"/><g mask="url(#lmf)" fill="none" stroke="var(--blue)" stroke-linecap="round"><line x1="2" y1="42.8" x2="138" y2="42.8" stroke-width="1.6"/><line x1="16" y1="49" x2="72" y2="49" stroke-width="2.4" opacity=".6"/><line x1="58" y1="54" x2="118" y2="54" stroke-width="2.4" opacity=".32"/></g></svg></h1><div class="hd"><div class="t">Reporte de surf<button type="button" class="share" id="share" aria-label="Compartir el reporte" title="Compartir"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 10.5V2M4.8 5.2 8 2l3.2 3.2M3 8.5V13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="sub">Matanzas · Puertecillo · Topocalma</div><div class="meta" id="meta"></div></div></header>
@@ -241,6 +267,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--grid);paddin
     <div class="scale"><span><i class="l0"></i>no pasa</span><span><i class="l1"></i>igual sale</span><span><i class="l2"></i>bueno</span><span><i class="l3"></i>épico</span><span><i style="background:var(--amber);height:4px;vertical-align:2px"></i>ventana</span></div>
   </section>
   <section class="day" id="day"></section>
+  <section class="fb" id="fb" hidden></section>
   <details class="why"><summary>Por qué esta recomendación <small><span class="o">ver</span><span class="c">cerrar</span></small></summary><div class="body" id="whyBody"></div></details>
   <footer id="foot"></footer>
 </div>
@@ -250,6 +277,21 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--grid);paddin
   <div class="chat-log" id="chatLog" aria-live="polite"></div>
   <div class="chips" id="chatChips"></div>
   <form class="chat-f" id="chatF" autocomplete="off"><input id="chatIn" type="text" placeholder="Ej: mido 1,75, peso 80 kg, nivel medio" aria-label="Tu pregunta" enterkeyhint="send"><button type="submit">Enviar</button></form>
+</div>
+<div class="chat" id="fbSheet" role="dialog" aria-label="Cómo estuvo tu sesión" hidden>
+  <div class="chat-h"><div><b>¿Cómo estuvo?</b><small id="fbDay"></small></div><button class="chat-x" id="fbX" type="button" aria-label="Cerrar">×</button></div>
+  <form class="fb-f" id="fbF" autocomplete="off">
+    <fieldset><legend>Spot</legend><div class="seg" id="fbSpot"></div></fieldset>
+    <fieldset><legend>A qué hora entraste</legend><select id="fbH" aria-label="Hora"></select></fieldset>
+    <p class="fb-p" id="fbPron"></p>
+    <fieldset><legend>Cómo estuvo</legend><div class="seg" id="fbReal"></div></fieldset>
+    <fieldset><legend>Tamaño, comparado con el pronóstico <small>(opcional)</small></legend><div class="seg" id="fbSize"></div></fieldset>
+    <fieldset><legend>Viento, comparado con el pronóstico <small>(opcional)</small></legend><div class="seg" id="fbWind"></div></fieldset>
+    <fieldset><legend>Nota <small>(opcional)</small></legend><textarea id="fbNote" rows="2" maxlength="400" placeholder="Ej: la punta cerraba, mejor el beach break"></textarea></fieldset>
+    <div class="fb-a"><button type="submit">Guardar y enviar</button><button type="button" class="sec" id="fbSave">Solo guardar</button></div>
+    <p class="fb-m" id="fbMsg" aria-live="polite"></p>
+    <p class="fb-n" id="fbList"></p>
+  </form>
 </div>
 <script>
 const DATA = __DATA__;
@@ -280,7 +322,10 @@ function windQ(dir,key){const off=(SPOTS[key].face+180)%360;const dl=Math.abs(((
   return dl<35?1:dl<70?.85:dl<100?.6:dl<135?.35:.15}
 function windWord(s,dir,key){if(s<6) return ["glassy","w-good"];const q=windQ(dir,key);
   return q>=.95?["offshore","w-good"]:q>=.85?["cross-offshore","w-good"]:q>=.6?["cross-shore","w-mid"]:q>=.3?["cross-onshore","w-bad"]:["onshore","w-bad"]}
-function swellDirQ(d){return d>=215&&d<250?1:d>=250&&d<265?.9:d>=190&&d<215?.8:d>=265&&d<290?.65:.4}
+/* calidad según la dirección del swell: [desde°, hasta°, calidad]; fuera de los rangos, .4.
+   Un spot puede tener su propia tabla (SPOTS[k].swellQ) cuando las sesiones registradas muestren que la necesita. */
+const SWELL_Q=[[215,250,1],[250,265,.9],[190,215,.8],[265,290,.65]];
+function swellDirQ(d,key){const T=(SPOTS[key]&&SPOTS[key].swellQ)||SWELL_Q;if(d==null) return .4;for(const [a,b,q] of T) if(d>=a&&d<b) return q;return .4}
 function secValid(S,i){return S.h2[i]!=null&&S.p2[i]>=12&&S.d2[i]>=190&&S.d2[i]<=290&&S.h2[i]>=.3}
 
 function hourly(key,i){
@@ -289,7 +334,7 @@ function hourly(key,i){
   const e1=sh*sh,e2=h2*h2,heff=Math.sqrt(e1+e2),teff=(e1*sp+e2*p2)/Math.max(e1+e2,1e-6);
   const face=heff*P.k*clamp(.75+.035*(teff-10),.75,1.3);
   const sw=P.lo+.6*(P.hi-P.lo);const size=face<P.min?.05:face<P.lo?.25+.45*(face-P.min)/(P.lo-P.min):face<sw?.7+.3*(face-P.lo)/(sw-P.lo):face<=P.hi?1:face<=P.max?1-.5*(face-P.hi)/(P.max-P.hi):.3;
-  const per=clamp((teff-9)/9,.2,1),dq=swellDirQ(S.sd[i]);
+  const per=clamp((teff-9)/9,.2,1),dq=swellDirQ(S.sd[i],key);
   const ws=S.ws[i]??0,wd=S.wd[i]??0,q=windQ(wd,key);
   let wf=ws<=6?1:1-(1-q)*Math.min(1,(ws-6)/14); if(ws>20) wf*=Math.max(.5,1-(ws-20)/40);
   const chop=clamp(1-(S.ww[i]||0)*.35,.6,1), tf=1-.15*Math.min(1,Math.abs((S.tide[i]??0)-P.tidePref)/.5);
@@ -345,7 +390,7 @@ function ago(ms){const m=Math.round(ms/6e4);return m<1?"recién":m<60?`hace ${m}
 function tick(){const now=new Date(),gen=new Date(DATA.generated_utc),same=dayCL.format(now)===dayCL.format(gen);
   document.getElementById("meta").innerHTML=`<span class="clock"><i></i>${fmtCL.format(now)}</span><span class="upd">datos ${fmtCL.format(gen)}${same?"":" del "+dayCL.format(gen)} · ${ago(now-gen)}</span>`}
 tick();setInterval(()=>{tick();refreshNow()},30000);
-if(Date.now()-Date.parse(DATA.generated_utc)>12*36e5||nowIdx>NH-30){const s=document.getElementById("stale");s.hidden=false;s.textContent=`Datos del ${G.slice(8,10)}/${G.slice(5,7)} ${G.slice(11)}: tienen más de 12 horas. Se actualiza a las 00:00, 06:00, 12:00 y 18:00.`}
+if(Date.now()-Date.parse(DATA.generated_utc)>12*36e5||nowIdx>NH-30){const s=document.getElementById("stale");s.hidden=false;s.textContent=`Datos del ${G.slice(8,10)}/${G.slice(5,7)} ${G.slice(11)}: tienen más de 12 horas. Se actualiza cada 6 horas aprox.`}
 
 /* ——— vocabulario de playa ——— */
 const sizeWord=f=>f<.5?["chico","a la rodilla"]:f<.8?["medio metro","a la cintura"]:f<1.15?["un metro","al pecho"]:f<1.6?["metro y medio","a la cabeza"]:f<2.2?["dos metros","sobre la cabeza"]:["grande","de doble para arriba"];
@@ -700,7 +745,7 @@ function renderWhy(){setTimeout(bindSrows,0);
 
 renderVerdict();selDay=verdictDay;selKey=null;renderMatrix();renderDay();
 const sst=DATA.spots.mat.sst.find(v=>v!=null);
-document.getElementById("foot").innerHTML=`Agua ${sst?Math.round(sst)+"°":"–"}: traje 4/3${sst&&sst<15?" con botines":""}. El tamaño en la rompiente y el nivel son estimaciones propias. Se actualiza a las 00:00, 06:00, 12:00 y 18:00, o cuando Vicente cambia algo en el diseño de este reporte.`;
+document.getElementById("foot").innerHTML=`Agua ${sst?Math.round(sst)+"°":"–"}: traje 4/3${sst&&sst<15?" con botines":""}. El tamaño en la rompiente y el nivel son estimaciones propias. Se actualiza cada 6 horas aprox. o cuando Vicente cambia algo en el diseño de este reporte.`;
 
 /* ——— chat recomendador: reglas sobre el mismo pronóstico (sin servidor ni IA externa) ——— */
 (()=>{
@@ -823,7 +868,7 @@ const ASK_METHOD="¿Cómo se calcula y con qué fuentes?";
 function methodAnswer(){const M=DATA.spots.mat.models||{},web=(M.web||[]).filter(s=>!/^Windguru/.test(s)),wg=(M.web||[]).filter(s=>/^Windguru/.test(s)).map(s=>s.replace("Windguru ",""));
   return {html:`<p><b>De dónde salen los datos.</b> ${M.wave.length} modelos de olas (${M.wave.join(", ")}), ${M.wind.length} de viento (${M.wind.join(", ")})${web.length?`, más ${web.join(", ")}`:""}${wg.length?` y los modelos regionales de Windguru (${wg.join(" y ")}), que en el viento cuentan doble`:""}.</p>
   <p><b>Cómo se calcula.</b> Cada hora junto todas las fuentes, descarto las que se alejan demasiado del resto y me quedo con la mediana. Con eso estimo la ola en la rompiente de cada spot y le doy un puntaje de 0 a 10 según tamaño, período, dirección del swell, viento según la orientación del spot y marea.</p>
-  <p class="muted">Se actualiza a las 00:00, 06:00, 12:00 y 18:00. El detalle por fuente está en "Por qué esta recomendación".</p>`,chips:["¿Cómo viene la semana?","¿Mañana dónde?"]}}
+  <p class="muted">Se actualiza cada 6 horas aprox. El detalle por fuente está en "Por qué esta recomendación".</p>`,chips:["¿Cómo viene la semana?","¿Mañana dónde?"]}}
 function answer(raw){
   if(/calcul|fuente|de donde|metodo|como funciona|modelos/.test(norm(raw))){ev("chat-metodo","Chat: método y fuentes");return methodAnswer()}
   const o=parse(raw);if(o.h&&o.w){delete P.boards;delete P.kid}   // medidas nuevas: no arrastrar tablas de otra consulta; el nivel se mantiene
@@ -870,6 +915,95 @@ $("askBtn").onclick=open;$("chatX").onclick=close;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)close()});
 $("chatF").onsubmit=e=>{e.preventDefault();const t=inp.value;inp.value="";ask(t)};
 window.__svAnswer=answer;window.__svFix=t=>fixText(norm(t));
+})();
+/* ——— ¿cómo estuvo?: registro de sesiones para calibrar el puntaje ———
+   Se guarda en este celular (localStorage) y se envía como issue a GitHub. La Action sesiones.yml lo compara
+   con el pronóstico de esa hora y responde con la calibración acumulada (calibrar.py). Solo para hoy:
+   el pronóstico de días pasados ya no está en la página. */
+(()=>{
+const REPO="vicentee/segun-vicho",KEY="svSesiones",$=id=>document.getElementById(id);
+const box=$("fb"),sheet=$("fbSheet");
+if(!box||!sheet||nowIdx<0||nowIdx>=NH) return;
+let list=[];try{list=JSON.parse(localStorage.getItem(KEY)||"[]");if(!Array.isArray(list))list=[]}catch(_){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(list.slice(-300)))}catch(_){}};
+const ev=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})}catch(_){}};
+const esc=t=>String(t).replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+const REAL=["No pasaba","Igual salió","Bueno","Épico"];
+const SIZE=[["-1","Más chico"],["0","Parecido"],["1","Más grande"]],WIND=[["-1","Mejor"],["0","Parecido"],["1","Peor"]];
+const [sr,ss]=daylight("mat",curDay),H0=Math.max(5,Math.floor(sr)),H1=Math.min(21,Math.ceil(ss));
+const seg=(el,name,opts,val)=>{el.innerHTML=opts.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}"${v===val?" checked":""}><span>${t}</span></label>`).join("")};
+const pick=name=>{const r=sheet.querySelector(`input[name="${name}"]:checked`);return r?r.value:null};
+const fechaTxt=`${dLong(curDay)} ${dNum(curDay)}`;
+
+function renderBox(){const n=list.length,pend=list.filter(r=>!r.enviada).length;
+  box.hidden=false;
+  box.innerHTML=`<div><b>¿Fuiste hoy?</b><p>Cuéntame cómo estuvo y lo comparo con el pronóstico de esa hora. Con eso se ajusta el puntaje.${n?` Llevas ${n} ${n>1?"sesiones":"sesión"}${pend?`, ${pend} sin enviar`:""}.`:""}</p></div><button type="button" class="fb-b" id="fbOpen">Cómo estuvo</button>`;
+  $("fbOpen").onclick=open}
+
+function snap(k,h){const i=curDay*24+h,x=hourly(k,i),S=DATA.spots[k],r=(v,n)=>v==null||isNaN(v)?null:+(+v).toFixed(n);
+  return {x,pron:{corrida:DATA.generated_utc,puntaje:r(x.score,2),nivel:Math.min(3,lvl(x.score)),ola:r(x.face,2),swell:r(x.sh,2),periodo:r(x.teff,1),
+    dir:r(x.sd,0),energia:r(x.kj,0),viento:r(x.ws,0),vientoDir:r(x.wd,0),racha:r(x.wg,0),marea:r(x.tide,2),marViento:r(S.ww[i],2)}}}
+
+function pronLine(){const k=pick("fbk"),h=+$("fbH").value,{x}=snap(k,h);
+  $("fbPron").innerHTML=`Pronóstico a las ${hhmm(h)} en ${SPOTS[k].name}: <b>${lvlName(x.score)}</b> (${fm(x.score)}/10) · ${fm(x.face)} m en la rompiente · ${Math.round(x.teff)} s · ${Math.round(x.ws)} km/h ${windWord(x.ws,x.wd,k)[0]}.`}
+
+function listLine(){const n=list.length;
+  $("fbList").innerHTML=n?`Guardadas en este celular: ${n}. <a href="#" id="fbCopy">Copiar todas (JSON)</a>`:"";
+  const c=$("fbCopy");if(c) c.onclick=e=>{e.preventDefault();const t=JSON.stringify(list,null,1);
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{c.textContent="Copiadas"}).catch(()=>{c.textContent="No se pudo copiar"})}}
+
+function issueURL(rec){const P=SPOTS[rec.spot],p=rec.pron,R=rec.real;
+  const cmp=(v,o)=>v==null?"sin dato":o.find(z=>+z[0]===v)[1].toLowerCase();
+  const title=`Sesión: ${P.name} ${rec.fecha} ${hhmm(rec.hora)} · ${REAL[R.nivel].toLowerCase()}`;
+  const body=`**${P.name} · ${rec.fecha} · ${hhmm(rec.hora)}**
+
+- Cómo estuvo: **${REAL[R.nivel].toLowerCase()}**
+- Tamaño vs. pronóstico: ${cmp(R.tamano,SIZE)}
+- Viento vs. pronóstico: ${cmp(R.viento,WIND)}${R.nota?`\n- Nota: ${R.nota.replace(/\s+/g," ")}`:""}
+
+Pronóstico de esa hora (corrida ${p.corrida}): ${LV[p.nivel]} (${fm(p.puntaje)}/10), ${fm(p.ola)} m en la rompiente, ${Math.round(p.periodo)} s, ${p.viento} km/h.
+
+<!-- No edites el bloque de abajo: lo lee calibrar.py -->
+\`\`\`json
+${JSON.stringify({v:rec.v,fecha:rec.fecha,hora:rec.hora,spot:rec.spot,real:rec.real,pron:rec.pron})}
+\`\`\``;
+  return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`}
+
+function open(){
+  const k0=verdictDay===curDay&&verdictKey?verdictKey:"mat",hNow=clamp(Math.floor(NOW_H)-2,H0,H1);
+  $("fbDay").textContent=`Hoy, ${fechaTxt}. Se compara con el pronóstico de esa hora.`;
+  seg($("fbSpot"),"fbk",KEYS.map(k=>[k,SPOTS[k].name]),k0);
+  let o="";for(let h=H0;h<=H1;h++) o+=`<option value="${h}"${h===hNow?" selected":""}>${hhmm(h)}</option>`;$("fbH").innerHTML=o;
+  seg($("fbReal"),"fbr",REAL.map((t,j)=>[String(j),t]),null);
+  seg($("fbSize"),"fbs",SIZE,null);seg($("fbWind"),"fbw",WIND,null);
+  $("fbNote").value="";$("fbMsg").textContent="";$("fbMsg").className="fb-m";
+  pronLine();listLine();
+  sheet.hidden=false;$("askBtn").hidden=true;ev("sesion-abierta","Abrió ¿Cómo estuvo?");
+  setTimeout(()=>{const f=sheet.querySelector('input[name="fbr"]');f&&f.focus({preventScroll:true})},50)}
+function close(){sheet.hidden=true;$("askBtn").hidden=false;renderBox();$("fbOpen").focus()}
+
+function save(send){
+  const real=pick("fbr"),msg=$("fbMsg");
+  if(real==null){msg.className="fb-m err";msg.textContent="Elige cómo estuvo.";return}
+  const k=pick("fbk"),h=+$("fbH").value,{pron}=snap(k,h),num=v=>v==null?null:+v;
+  const rec={v:1,fecha:dKey(curDay),hora:h,spot:k,real:{nivel:+real,tamano:num(pick("fbs")),viento:num(pick("fbw")),nota:$("fbNote").value.trim().slice(0,400)},
+    pron,guardada:new Date().toISOString(),enviada:!!send};
+  // una sesión por spot, día y hora: si ya estaba, se reemplaza
+  list=list.filter(r=>!(r.fecha===rec.fecha&&r.hora===rec.hora&&r.spot===rec.spot));list.push(rec);store();
+  const url=issueURL(rec);
+  if(send){window.open(url,"_blank","noopener");ev("sesion-enviada","Envió una sesión")}else ev("sesion-guardada","Guardó una sesión");
+  msg.className="fb-m";
+  msg.innerHTML=send?`Guardada. Se abrió GitHub con el reporte listo: toca <b>Create</b> para enviarlo. <a href="${esc(url)}" target="_blank" rel="noopener">Abrir de nuevo</a>`
+    :`Guardada en este celular. <a href="${esc(url)}" target="_blank" rel="noopener" id="fbSendNow">Enviar a GitHub</a>`;
+  const sn=$("fbSendNow");if(sn) sn.onclick=()=>{rec.enviada=true;store()};
+  listLine()}
+
+sheet.addEventListener("change",e=>{if(e.target.name==="fbk"||e.target.id==="fbH") pronLine()});
+$("fbF").onsubmit=e=>{e.preventDefault();save(true)};
+$("fbSave").onclick=()=>save(false);
+$("fbX").onclick=close;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)close()});
+renderBox();
 })();
 /* ——— siempre la última versión: GitHub guarda la página hasta 10 min; si hay datos o diseño más nuevos, recarga ——— */
 (()=>{if(location.protocol!=="https:") return;let busy=false;

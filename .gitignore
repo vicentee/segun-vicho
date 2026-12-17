@@ -3,3 +3,9 @@ __pycache__/
 shot_*.png
 *_400_light.png
 *_400_dark.png
+/index.html
+/web.json
+/sitio/
+/previo/
+/salud.md
+/comentario.md

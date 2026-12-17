@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parte Surf — junta modelos (Open-Meteo) + sitios web (web.json), descarta outliers y usa la MEDIANA.
 
-Uso:  python3 -I build.py <template.html> <web.json | -> <salida.html>
+Uso:  python3 -I build.py <template.html> <web.json | -> <salida.html> [index.html anterior]
 
 web.json (opcional; lo llena la corrida programada leyendo Wisuki, Surf-forecast, Breakfinder, Lineup, Surfline):
   {"mat": [{"src": "Wisuki", "date": "2026-10-17", "slot": "AM", "sh": 1.4, "tp": 13, "sd": 240, "ws": 19, "wd": 190}],
@@ -18,10 +18,10 @@ Método por hora y variable:
 
 Viento: los modelos regionales de Windguru (Zephr-HD 3 km, WRF 12 km) entran hora a hora y cuentan doble (WG_WEIGHT).
 
-Historial: antes de escribir, lee el index.html anterior y guarda en DATA.hist las corridas de las últimas 30 h
+Historial: lee el index.html anterior (el 4.º argumento; si falta, el mismo archivo de salida) y guarda en DATA.hist las corridas de las últimas 30 h
 (una cada ≥ 2 h, 72 horas de datos por spot) para que la página muestre cómo cambió el pronóstico.
 """
-import json, sys, time, math, statistics, urllib.request, datetime
+import json, os, sys, time, math, statistics, urllib.request, datetime
 
 SPOTS = {"mat": (-33.96, -71.89), "pue": (-34.09, -71.97), "top": (-34.13, -72.01)}
 DAYS = 10  # días 8 a 10 se muestran como tendencia (quedan pocos modelos)
@@ -289,15 +289,20 @@ def history(prev, now_utc):
 
 if __name__ == "__main__":
     tpl, webp, outp = sys.argv[1:4]
-    web = json.load(open(webp)) if webp != "-" else {}
+    prevp = sys.argv[4] if len(sys.argv) > 4 else outp     # en la Action: el index.html publicado, bajado del sitio
+    try:
+        web = json.load(open(webp)) if webp != "-" else {}
+    except (OSError, ValueError):
+        web = {}
     # datos de sitios web viejos no suman: si web.json tiene más de 36 h (o no dice cuándo se leyó), se ignora
     upd = (web.get("_meta") or {}).get("updated_utc")
     if not upd or (datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) - datetime.datetime.strptime(upd, "%Y-%m-%dT%H:%MZ")).total_seconds() > 36 * 3600:
         print("web.json sin fecha o con más de 36 h: se usan solo los modelos")
         web = {}
     data = build(web)
-    data["hist"] = history(read_data(outp), data["generated_utc"])
+    data["hist"] = history(read_data(prevp), data["generated_utc"])
     html = open(tpl).read().replace("__DATA__", json.dumps(data, separators=(",", ":"), ensure_ascii=False))
+    os.makedirs(os.path.dirname(outp) or ".", exist_ok=True)
     if outp.endswith("index.html"):  # página pública: documento completo con íconos y manifest
         html = HEAD + html + "\n</html>\n"
     open(outp, "w").write(html)

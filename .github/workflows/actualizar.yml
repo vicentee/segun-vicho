@@ -1,17 +1,25 @@
 name: Actualizar reporte
 
+# Publica con GitHub Pages desde la Action: no hace commits. El estado entre corridas
+# (historial de pronósticos dentro de index.html y web.json) se baja del sitio publicado.
+# Requiere Settings → Pages → Source: "GitHub Actions".
+
 on:
   schedule:
-    # 00:15, 06:15, 12:15 y 18:15 en Chile con horario de verano (UTC-3).
-    # En invierno (UTC-4) corre una hora antes. Lee los sitios web (scrape.py) y los modelos (build.py).
-    - cron: "15 3,9,15,21 * * *"
+    # Cada hora: GitHub atrasa o se salta corridas programadas, así que se intenta seguido
+    # y se construye solo si el reporte publicado tiene más de 5,5 h (≈ 4 corridas al día).
+    - cron: "17 * * * *"
   push:
     branches: [main]
-    paths: ["template.html", "build.py", "scrape.py"]
+    paths: ["template.html", "build.py", "scrape.py", "ci.py", "manifest.webmanifest",
+            "icons/**", "marca/**", ".github/workflows/actualizar.yml"]
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
 
 concurrency:
   group: reporte
@@ -21,20 +29,89 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      correr: ${{ steps.edad.outputs.correr }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: Bajar el reporte publicado (historial y web.json anteriores)
+        run: |
+          SITIO="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          mkdir -p previo
+          v=$(date +%s)
+          curl -fsSL --retry 3 "$SITIO/index.html?v=$v" -o previo/index.html || rm -f previo/index.html
+          curl -fsSL --retry 3 "$SITIO/web.json?v=$v" -o previo/web.json || rm -f previo/web.json
+          ls -la previo
+
+      - name: ¿Toca construir?
+        id: edad
+        run: |
+          edad=$(python3 -I ci.py edad previo/index.html)
+          echo "Reporte publicado: hace $edad h"
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && python3 -c 'import sys; sys.exit(0 if float(sys.argv[1]) < 5.5 else 1)' "$edad"; then
+            echo "Todavía fresco: no se construye."
+            echo "correr=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "correr=si" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.edad.outputs.correr == 'si'
         with:
           python-version: "3.12"
-      - name: Leer los sitios web (Surf-forecast, Wisuki) a web.json
-        run: python3 -I scrape.py web.json
-        continue-on-error: true
-      - name: Construir index.html con la mediana de todas las fuentes
-        run: python3 -I build.py template.html web.json index.html
-      - name: Publicar si cambió
+
+      - name: Leer los sitios web (Surf-forecast, Wisuki, Windguru) a web.json
+        if: steps.edad.outputs.correr == 'si'
         run: |
-          git config user.name "segun-vicho-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add index.html web.json
-          git diff --cached --quiet || git commit -m "Reporte actualizado $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push
+          # si no se lee ningún sitio, scrape.py deja web.json como estaba: parte del de la corrida anterior
+          cp previo/web.json web.json 2>/dev/null || echo '{}' > web.json
+          python3 -I scrape.py web.json
+        continue-on-error: true
+
+      - name: Construir index.html con la mediana de todas las fuentes
+        if: steps.edad.outputs.correr == 'si'
+        run: python3 -I build.py template.html web.json sitio/index.html previo/index.html
+
+      - name: Armar el sitio
+        if: steps.edad.outputs.correr == 'si'
+        run: |
+          cp manifest.webmanifest web.json sitio/
+          cp -r icons sitio/icons
+          mkdir -p sitio/marca && cp marca/index.html marca/*.svg sitio/marca/
+          du -sh sitio
+
+      - name: Avisar si falló alguna fuente (issue con etiqueta "fuentes")
+        if: steps.edad.outputs.correr == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I ci.py salud web.json sitio/index.html > salud.md
+          gh label create fuentes --color D93F0B --description "Fuentes del pronóstico que no respondieron" --force >/dev/null
+          n=$(gh issue list --label fuentes --state open --json number --jq '.[0].number // empty')
+          if [ -s salud.md ]; then
+            cat salud.md
+            if [ -n "$n" ]; then gh issue edit "$n" --body-file salud.md
+            else gh issue create --title "Fuentes con problemas" --label fuentes --body-file salud.md; fi
+          elif [ -n "$n" ]; then
+            gh issue close "$n" --comment "Todas las fuentes volvieron a responder."
+          fi
+
+      - uses: actions/configure-pages@v5
+        if: steps.edad.outputs.correr == 'si'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.edad.outputs.correr == 'si'
+        with:
+          path: sitio
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.correr == 'si'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

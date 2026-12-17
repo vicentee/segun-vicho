@@ -1,0 +1,32 @@
+name: Sesiones
+
+# Cada sesión que mandas desde "¿Cómo estuvo?" llega como issue "Sesión: …".
+# Esta Action la compara con el pronóstico de esa hora, responde con la calibración acumulada
+# (calibrar.py), le pone la etiqueta "sesion" y la cierra. Solo procesa issues del dueño del repo.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  comparar:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Sesión:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar con el pronóstico y responder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          python3 -I calibrar.py --issue "$NUM" > comentario.md
+          cat comentario.md
+          gh label create sesion --color 1D4ED8 --description "Sesión registrada desde la página" --force >/dev/null
+          gh issue comment "$NUM" --body-file comentario.md
+          gh issue edit "$NUM" --add-label sesion
+          gh issue close "$NUM" --reason completed
